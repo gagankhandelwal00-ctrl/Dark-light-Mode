@@ -1,0 +1,44 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    transition: .4s;
+}
+.toggle{
+    width: 120px;
+    height:60px ;
+    appearance: none;
+    border-radius: 50px;
+    background: black;
+    position: relative;
+    cursor: pointer;
+    transition: .4s;
+}
+.toggle::before{
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    top: 10px;
+    left: 10px;
+    transition: .4s;
+}
+.toggle:checked{
+    background:white;
+}
+.toggle:checked::before{
+    background: black;
+    transform: translateX(60px);
+}
+body:has(.toggle:checked){
+    background: black;
+}
